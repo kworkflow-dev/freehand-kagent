@@ -5,7 +5,7 @@ go 1.27.5
 replace go.ate.dev/substrate => github.com/kagent-dev/substrate v1.1.0
 
 require (
-	github.com/a2aproject/a2a-go/v2 v2.9.1-0.20261201104143-51ce24fbaeea
+	github.com/a2aproject/a2a-go/v2 v2.9.1-0.20261229095237-2b2d7dea5a5c
 	github.com/kagent-dev/kagent/go v0.0.0-20261218142246-52af2d351378
 	google.golang.org/protobuf v1.36.12
 )
