@@ -1,6 +1,3 @@
-# Fails a pull request whose body doesn't carry the ticked deslop and unslop checklist from
-# .github/pull_request_template.md. Bots are exempt. The job reads the body from the event
-# through an environment variable and never checks out or runs the pull request's code.
 name: pr-checklist
 
 on:
@@ -11,18 +8,4 @@ permissions: {}
 
 jobs:
   checklist:
-    if: github.event.pull_request.user.type != 'Bot'
-    runs-on: ubuntu-24.04
-    steps:
-      - name: Check the deslop and unslop lines are ticked
-        env:
-          BODY: ${{ github.event.pull_request.body }}
-        run: |
-          missing=0
-          for skill in deslop unslop; do
-            if ! printf '%s\n' "$BODY" | grep -Eq "^- \[[xX]\] .*/pstack:${skill}"; then
-              echo "::error::The body has no ticked /pstack:${skill} line. Copy the checklist from .github/pull_request_template.md and fill it in."
-              missing=1
-            fi
-          done
-          exit "$missing"
+    uses: kworkflow-dev/.github/.github/workflows/pr-checklist.yaml@7433d925f897e763ddba8e631fb1cf62176fb25b # v0.1.0
